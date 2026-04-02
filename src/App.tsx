@@ -22,28 +22,28 @@ const PRODUCTS: Product[] = [
     name: '4-pack',
     description: 'Set van 4 hoogwaardige leren onderzetters.',
     price: 3.50,
-    image: '/4pack.png'
+    image: './4pack.png'
   },
   {
     id: '2',
     name: '6-pack',
     description: 'Set van 6 hoogwaardige leren onderzetters.',
     price: 5.00,
-    image: '/6pack.png'
+    image: './6pack.png'
   },
   {
     id: '3',
     name: '8-pack',
     description: 'Set van 8 hoogwaardige leren onderzetters.',
     price: 6.50,
-    image: '/8pack.png'
+    image: './8pack.png'
   },
   {
     id: '4',
     name: 'Beroemde gebouwen 4-pack',
     description: 'Set van 4 onderzetters met unieke gravures van beroemde gebouwen.',
     price: 4.00,
-    image: '/gebouwen.png'
+    image: './gebouwen.png'
   }
 ];
 
@@ -102,8 +102,9 @@ export default function App() {
         <div className="header-content">
           <div className="brand-container">
             <img 
-              src="/logo.png" 
+              src="./logo.png" 
               alt="Leren Lagen Logo" 
+              referrerPolicy="no-referrer"
             />
             <div className="brand-text">
               <h1>Leren Lagen</h1>
@@ -181,7 +182,7 @@ export default function App() {
 
       <footer>
         <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
-          <img src="/logo.png" alt="Leren Lagen Logo" style={{ width: '50px', height: '50px', borderRadius: '50%' }} />
+          <img src="./logo.png" alt="Leren Lagen Logo" referrerPolicy="no-referrer" style={{ width: '50px', height: '50px', borderRadius: '50%' }} />
         </div>
         <p>&copy; <span id="year">{currentYear}</span> Leren Lagen - Alle rechten voorbehouden</p>
       </footer>
@@ -191,7 +192,7 @@ export default function App() {
       <div className={`cart-sidebar ${isCartOpen ? 'open' : ''}`}>
         <div className="cart-header">
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <img src="/logo.png" alt="Leren Lagen Logo" style={{ width: '30px', height: '30px', borderRadius: '50%' }} />
+            <img src="./logo.png" alt="Leren Lagen Logo" referrerPolicy="no-referrer" style={{ width: '30px', height: '30px', borderRadius: '50%' }} />
             <h2>Winkelwagen</h2>
           </div>
           <button className="close-cart" onClick={() => setIsCartOpen(false)}>
@@ -205,7 +206,7 @@ export default function App() {
           ) : (
             cart.map(item => (
               <div key={item.id} className="cart-item">
-                <img src={item.image} alt={item.name} />
+                <img src={item.image} alt={item.name} referrerPolicy="no-referrer" />
                 <div className="cart-item-details">
                   <h4>{item.name}</h4>
                   <p className="item-price">€{(item.price * item.quantity).toFixed(2).replace('.', ',')}</p>
